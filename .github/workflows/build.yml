@@ -1,0 +1,21 @@
+name: Build Z-Arena PSP
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/pspdev/pspsdk:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compiler le jeu PSP
+        run: make
+      - name: Verifier EBOOT
+        run: ls -lh EBOOT.PBP
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Z-Arena-3D-PSP-EBOOT
+          path: EBOOT.PBP
