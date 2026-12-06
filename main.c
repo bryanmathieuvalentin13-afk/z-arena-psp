@@ -1,15 +1,5 @@
-============================================================
-// Z-ARENA 3D - Version PSP pour R40S (BOYHOM R40S / ArkOS)
-// Portage du jeu HTML Z-Arena 3D - Meme jeu, memes 20 persos
-// Optimise pour R40S : 480x272 interne, 30 FPS, peu de particules
-// Controles PSP / R40S :
-//  Stick analogique = bouger / voler
-//  X = Attaque legere | Carre = Attaque lourde
-//  Rond = Tir Ki / Kamehameha (si Ki >= 300)
-//  Triangle = Transformation (si dispo) / Spark si Ki max
-//  L = Dash | R = Garde / Charge Ki
-//  Start = Pause | Select = Retour menu
-// ============================================================
+// Z-Arena 3D PSP pour R40S
+// Portage du jeu HTML
 #include <pspkernel.h>
 #include <pspdisplay.h>
 #include <pspctrl.h>
@@ -263,16 +253,16 @@ int main(void){
             if(pressed & PSP_CTRL_START){ state=ST_SEL_P; }
             if(pressed & PSP_CTRL_CROSS){ state=ST_SEL_P; }
         } else if(state==ST_SEL_P){
-            if(pad.Buttons & PSP_CTRL_LEFT && selTimer<=0){ selP=(selP+N_FIGHTERS-1)%N_FIGHTERS; selTimer=10; }
-            if(pad.Buttons & PSP_CTRL_RIGHT && selTimer<=0){ selP=(selP+1)%N_FIGHTERS; selTimer=10; }
+            if(pad.Buttons & PSP_CTRL_LTRIGGEREFT && selTimer<=0){ selP=(selP+N_FIGHTERS-1)%N_FIGHTERS; selTimer=10; }
+            if(pad.Buttons & PSP_CTRL_RTRIGGERIGHT && selTimer<=0){ selP=(selP+1)%N_FIGHTERS; selTimer=10; }
             if(pad.Buttons & PSP_CTRL_UP && selTimer<=0){ selP=(selP+4)%N_FIGHTERS; selTimer=10; }
             if(pad.Buttons & PSP_CTRL_DOWN && selTimer<=0){ selP=(selP+N_FIGHTERS-4)%N_FIGHTERS; selTimer=10; }
             if(selTimer>0) selTimer--;
             if(pressed & PSP_CTRL_CROSS){ selE=(selP+1)%N_FIGHTERS; state=ST_SEL_E; }
             if(pressed & PSP_CTRL_CIRCLE){ state=ST_TITLE; }
         } else if(state==ST_SEL_E){
-            if(pad.Buttons & PSP_CTRL_LEFT && selTimer<=0){ selE=(selE+N_FIGHTERS-1)%N_FIGHTERS; selTimer=10; }
-            if(pad.Buttons & PSP_CTRL_RIGHT && selTimer<=0){ selE=(selE+1)%N_FIGHTERS; selTimer=10; }
+            if(pad.Buttons & PSP_CTRL_LTRIGGEREFT && selTimer<=0){ selE=(selE+N_FIGHTERS-1)%N_FIGHTERS; selTimer=10; }
+            if(pad.Buttons & PSP_CTRL_RTRIGGERIGHT && selTimer<=0){ selE=(selE+1)%N_FIGHTERS; selTimer=10; }
             if(selTimer>0) selTimer--;
             if(pressed & PSP_CTRL_CROSS){ startFight(); }
             if(pressed & PSP_CTRL_CIRCLE){ state=ST_SEL_P; }
@@ -301,15 +291,15 @@ int main(void){
                 float dd = sqrtf(P.x*P.x+P.z*P.z); if(dd>ARENA_R){ P.x*=ARENA_R/dd; P.z*=ARENA_R/dd; }
                 dd = sqrtf(E.x*E.x+E.z*E.z); if(dd>ARENA_R){ E.x*=ARENA_R/dd; E.z*=ARENA_R/dd; }
 
-                P.guard = (pad.Buttons & PSP_CTRL_R)?1:0;
-                if(pad.Buttons & PSP_CTRL_R && P.ki<700) P.ki+=1.0f; // Charge Ki avec R
+                P.guard = (pad.Buttons & PSP_CTRL_RTRIGGER)?1:0;
+                if(pad.Buttons & PSP_CTRL_RTRIGGER && P.ki<700) P.ki+=1.0f; // Charge Ki avec R
 
                 // Attaques
                 if(P.atkCd>0) P.atkCd--;
                 if(P.hitCd>0) P.hitCd--;
                 if(P.dashCd>0) P.dashCd--;
                 if(P.spark>0) P.spark-=0.4f;
-                if(pressed & PSP_CTRL_L){ P.dashCd=14; } // Dash
+                if(pressed & PSP_CTRL_LTRIGGER){ P.dashCd=14; } // Dash
                 if(pressed & PSP_CTRL_SQUARE){ // Leger
                     P.atkCd=14;
                     if(dist2(P.x,P.z,E.x,E.z)<2.6f) doHit(&P,&E, FIGHTERS[P.defIdx].power);
@@ -391,7 +381,7 @@ int main(void){
 
         // ----- Texte HUD (pspDebugScreen) -----
         pspDebugScreenSetXY(0,0);
-        pspDebugScreenSetBackColor(0x00000000);
+        pspDebugScreenSetBackColor(0xFF000000);
         pspDebugScreenSetTextColor(0xFFFFFFFF);
         if(state==ST_TITLE){
             pspDebugScreenPrintf("\n\n  Z-ARENA 3D - PSP\n  =================\n\n  Le meme jeu que ton HTML\n  20 persos - Arene 3D\n\n  START / X : Jouer\n  R40S : PPSSPP\n");
